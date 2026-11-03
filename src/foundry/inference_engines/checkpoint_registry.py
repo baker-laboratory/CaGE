@@ -78,7 +78,6 @@ class RegisteredCheckpoint:
         return checkpoint_dirs[0] / self.filename
 
 
-# Both checkpoints share the same Zenodo record.
 REGISTERED_CHECKPOINTS = {
     "run14": RegisteredCheckpoint(
         url="https://zenodo.org/records/23460926/files/run14.ckpt?download=1",
@@ -90,17 +89,6 @@ REGISTERED_CHECKPOINTS = {
             "`ranking_stream` fall back to the main stream."
         ),
         sha256="8aa680d8ebdb553f3d996ad4dd10292a371e0ef1c5b3c0a4acb760d6a9a267cf",
-        doi="10.5281/zenodo.23460926",
-    ),
-    "run14_confhead": RegisteredCheckpoint(
-        url="https://zenodo.org/records/23460926/files/run14_confhead.ckpt?download=1",
-        filename="run14_confhead.ckpt",
-        description=(
-            "CaGE design-condition weights plus the AF3-style confidence head, for "
-            "per-stream confidence and stream ranking. The default `ckpt_path` of the "
-            "`rf3` inference engine, and a superset of `run14`."
-        ),
-        sha256="3c02431345f65580fbc60e10e5d4dae2c8d63988cd605e33db6392c9f8b88772",
         doi="10.5281/zenodo.23460926",
     ),
 }

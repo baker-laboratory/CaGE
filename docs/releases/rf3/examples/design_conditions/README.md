@@ -149,5 +149,6 @@ A dict scale includes only the named axes. Scalar `interface_type` also retains
 supplies its own selections. See
 [docs/DESIGN_CONDITIONS.md](../../../../DESIGN_CONDITIONS.md) for details.
 
-`confidence_streams` beyond `main` needs a checkpoint with a confidence head
-(`run14_confhead`); see [docs/WEIGHTS.md](../../../../WEIGHTS.md).
+`confidence_streams` beyond `main` needs a checkpoint with a confidence head,
+provided through `ckpt_path=/path/to/checkpoint.ckpt`. The default `run14`
+checkpoint has no confidence head; see [docs/WEIGHTS.md](../../../../WEIGHTS.md).

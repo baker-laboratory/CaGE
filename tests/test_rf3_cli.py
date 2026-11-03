@@ -36,7 +36,7 @@ assert result.exit_code == 0, result.output
 assert len(captured) == 1
 cfg = captured[0]
 assert cfg._target_ == "rf3.inference_engines.rf3.RF3InferenceEngine"
-assert cfg.ckpt_path == "run14_confhead"
+assert cfg.ckpt_path == "run14"
 assert cfg.inputs == "example.json"
 assert cfg.verbose is True
 print(json.dumps({"num_steps": cfg.num_steps, "inputs": cfg.inputs}))

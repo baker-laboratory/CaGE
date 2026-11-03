@@ -6,12 +6,9 @@ defaults:
 
 _target_: rf3.inference_engines.rf3.RF3InferenceEngine
 
-# Registered CaGE weights (see docs/WEIGHTS.md); install with
-# `foundry install run14_confhead`. This is the default because it is a superset of
-# `run14`: the same 402-d conditioned structure model plus the confidence head, which is
-# what `confidence_streams` and `ranking_stream` need (without it they fall back to the
-# main stream). `ckpt_path: run14` selects the structure-only weights instead.
-ckpt_path: run14_confhead
+# Install the default structure checkpoint with `foundry install run14`.
+# For confidence scoring, pass a local checkpoint with a confidence head.
+ckpt_path: run14
 
 # Transform arguments
 n_recycles: 10

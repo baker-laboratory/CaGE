@@ -35,7 +35,7 @@ holds a reference motif rigid during denoising.
 ## Getting started
 
 Download the model weights from [Zenodo](https://doi.org/10.5281/zenodo.23460926)
-with `foundry install run14_confhead`. See [docs/WEIGHTS.md](docs/WEIGHTS.md) for
+with `foundry install run14`. See [docs/WEIGHTS.md](docs/WEIGHTS.md) for
 checkpoint details, direct download links and checksums.
 
 ```bash
@@ -44,7 +44,7 @@ uv venv --python 3.12 && source .venv/bin/activate
 uv pip install -e ".[rf3]"
 
 # download the default checkpoint
-foundry install run14_confhead
+foundry install run14
 
 # a first prediction
 rf3 fold inputs='models/rf3/tests/data/5vht_from_json.json' out_dir=./predictions

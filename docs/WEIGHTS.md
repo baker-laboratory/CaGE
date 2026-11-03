@@ -1,31 +1,29 @@
 # Model weights
 
-Download the CaGE checkpoints from [Zenodo](https://doi.org/10.5281/zenodo.23460926)
-or install them with the `foundry` CLI:
+Download the CaGE checkpoint from [Zenodo](https://doi.org/10.5281/zenodo.23460926)
+or install it with the `foundry` CLI:
 
 ```bash
-foundry install run14_confhead
+foundry install run14
 ```
 
-`run14_confhead` is the default checkpoint for inference. Use `run14` for structure
-prediction without confidence scores.
+`run14` is the default checkpoint for inference. It predicts structures without
+confidence scores.
 
 | Checkpoint | Contents | Trained by |
 | --- | --- | --- |
 | `run14` | Structure model with all five design conditions. | Frank DiMaio |
-| `run14_confhead` | Structure model with an AF3-style confidence head for per-stream confidence and ranking. | Han Altae-Tran (confidence head), on Frank DiMaio's structure weights |
 
 ## Downloads and checksums
 
-Both checkpoints share DOI [10.5281/zenodo.23460926](https://doi.org/10.5281/zenodo.23460926).
+Checkpoint DOI: [10.5281/zenodo.23460926](https://doi.org/10.5281/zenodo.23460926).
 
 | File | Size | SHA256 |
 | --- | --- | --- |
 | [run14.ckpt](https://zenodo.org/records/23460926/files/run14.ckpt?download=1) | 1,423,455,749 B (1.33 GiB) | `8aa680d8ebdb553f3d996ad4dd10292a371e0ef1c5b3c0a4acb760d6a9a267cf` |
-| [run14_confhead.ckpt](https://zenodo.org/records/23460926/files/run14_confhead.ckpt?download=1) | 1,474,868,299 B (1.37 GiB) | `3c02431345f65580fbc60e10e5d4dae2c8d63988cd605e33db6392c9f8b88772` |
 
 For manual downloads, save [SHA256SUMS](https://zenodo.org/records/23460926/files/SHA256SUMS?download=1)
-beside both checkpoint files, then check them with:
+beside `run14.ckpt`, then verify it with:
 
 ```bash
 sha256sum -c SHA256SUMS
@@ -38,30 +36,30 @@ sha256sum -c SHA256SUMS
 foundry list-available
 
 # Install the default checkpoint into ~/.foundry/checkpoints
-foundry install run14_confhead
+foundry install run14
 
-# Install both checkpoints into a directory of your choice
-foundry install run14 run14_confhead --checkpoint-dir /path/to/checkpoints
+# Install into a directory of your choice
+foundry install run14 --checkpoint-dir /path/to/checkpoints
 ```
 
 Select a registered checkpoint by name:
 
 ```bash
 rf3 fold inputs='models/rf3/tests/data/5vht_from_json.json' out_dir=./predictions ckpt_path=run14
-rf3 fold inputs='models/rf3/tests/data/5vht_from_json.json' out_dir=./predictions ckpt_path=run14_confhead
 ```
 
-You can also pass a local file with `ckpt_path=/path/to/run14_confhead.ckpt`.
+You can also pass a local file with `ckpt_path=/path/to/checkpoint.ckpt`.
 Name-based lookup searches the colon-separated directories in
 `FOUNDRY_CHECKPOINT_DIRS`, followed by `~/.foundry/checkpoints`.
 `FOUNDRY_CHECKPOINTS_DIR` is accepted as a legacy environment-variable name.
 
 ## Checkpoint contents
 
-The checkpoints contain inference weights and the model configuration. Both use
-402-dimensional atom features and support the five CaGE design conditions.
-`run14_confhead` also supports `confidence_streams` and `ranking_stream` for
-per-stream scoring.
+The checkpoint contains inference weights and the model configuration. It uses
+402-dimensional atom features and supports the five CaGE design conditions.
+Per-stream confidence scoring requires a checkpoint with a confidence head,
+provided through `ckpt_path=/path/to/checkpoint.ckpt`. `run14` has no confidence
+head; `confidence_streams` and `ranking_stream` fall back to the main stream.
 
 The [export script](../models/rf3/scripts/export_release_checkpoint.py) removes
 optimizer and scheduler state, replaces internal paths in the configuration, and
@@ -84,10 +82,8 @@ print(ckpt["train_cfg"].model.net)
 | Checkpoint | Configuration |
 | --- | --- |
 | `run14` | [`rf3_run14_invfold.yaml`](../models/rf3/configs/experiment/rf3_run14_invfold.yaml), derived from [`rf3_run14.yaml`](../models/rf3/configs/experiment/rf3_run14.yaml). |
-| `run14_confhead` | The checkpoint's embedded `train_cfg`. |
 
-The structure model was trained with the five design conditions. The confidence
-head was finetuned with those conditions disabled (`p_unconditional: 0.99`).
+The structure model was trained with the five design conditions.
 
 ## Citation
 

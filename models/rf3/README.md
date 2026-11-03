@@ -19,13 +19,13 @@ runnable form of each.
 ## Installation and a first prediction
 
 Requirements, environment variables, optional external tools and GPU notes are in
-**[docs/INSTALL.md](../../docs/INSTALL.md)**; what each checkpoint contains and which one
-you need is in **[docs/WEIGHTS.md](../../docs/WEIGHTS.md)**. The short version:
+**[docs/INSTALL.md](../../docs/INSTALL.md)**; checkpoint details are in
+**[docs/WEIGHTS.md](../../docs/WEIGHTS.md)**. The short version:
 
 ```bash
 uv venv --python 3.12 && source .venv/bin/activate
 uv pip install -e ".[rf3]"          # drop the extra on CPU / macOS
-foundry install run14_confhead      # the default ckpt_path
+foundry install run14               # the default ckpt_path
 rf3 fold inputs='models/rf3/tests/data/5vht_from_json.json' out_dir=./predictions
 ```
 
@@ -45,12 +45,10 @@ These commands save predictions under `./predictions`. The first example creates
 
 ```
 predictions/5vht_from_json/
-├── 5vht_from_json_confidences.json          # per-atom confidence data (pLDDT, PAE, PDE, etc.)
-├── 5vht_from_json_model.cif                 # best-ranked model structure
-├── 5vht_from_json_ranking_scores.csv        # ranking scores across all seeds/samples
-├── 5vht_from_json_summary_confidences.json  # summary confidence metrics for the best model
+├── 5vht_from_json_model.cif                 # selected model structure
+├── 5vht_from_json_ranking_scores.csv        # samples and any available ranking scores
+├── 5vht_from_json_summary_confidences.json  # available metrics for the selected model
 ├── seed-0_sample-0/
-│   ├── 5vht_from_json_seed-0_sample-0_confidences.json
 │   ├── 5vht_from_json_seed-0_sample-0_model.cif
 │   └── 5vht_from_json_seed-0_sample-0_summary_confidences.json
 ├── seed-0_sample-1/
@@ -58,7 +56,12 @@ predictions/5vht_from_json/
 └── ...
 ```
 
-The top-level files correspond to the best-ranked sample. Each `seed-X_sample-Y/` subdirectory contains the model and confidences for that particular diffusion sample. The `summary_confidences.json` files contain metrics such as `ptm`, `iptm`, `ranking_score`, `overall_plddt`, chain-level pTM, and pairwise chain PAE/PDE. The `confidences.json` files contain per-atom and per-token confidence data (similar to AlphaFold's output format).
+Each `seed-X_sample-Y/` subdirectory contains that diffusion sample's structure
+and summary metrics. The default `run14` checkpoint has no confidence head, so
+confidence scores are absent and the first sample is selected for the top-level
+model. With a confidence-head checkpoint, the top-level model is the best-ranked
+sample, summary files include pLDDT, pTM and ipTM, and additional
+`*_confidences.json` files contain per-atom and per-token confidence data.
 
 ## Common Scenarios
 
@@ -725,7 +728,7 @@ If inputs are given in a form that specifies chirality, the model will receive t
 
 - **`inference_engine`** *(required)*: The inference configuration to use. `rf3` is the only one in this release, and `rf3 fold` selects it by default.
 
-- **`ckpt_path`** *(optional)*: Path to a checkpoint file, or the name of a registered checkpoint (`run14`, `run14_confhead`). Defaults to `run14_confhead`; registered names are resolved against `~/.foundry/checkpoints` and `FOUNDRY_CHECKPOINT_DIRS`.
+- **`ckpt_path`** *(optional)*: Path to a checkpoint file, or the registered checkpoint name `run14` (the default). Registered names are resolved against `~/.foundry/checkpoints` and `FOUNDRY_CHECKPOINT_DIRS`.
 
 - **`skip_existing`** *(optional)*: Whether to skip predictions where appropriately-named output structures already exist in the `out_dir`. Defaults to False (do not skip; overwrite instead).
 

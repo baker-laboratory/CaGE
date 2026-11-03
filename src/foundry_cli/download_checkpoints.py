@@ -107,7 +107,7 @@ def install_model(model_name: str, checkpoint_dir: Path, force: bool = False) ->
     """Install a single model checkpoint.
 
     Args:
-        model_name: Registered checkpoint name (run14, run14_confhead)
+        model_name: Registered checkpoint name (run14)
         checkpoint_dir: Directory to save checkpoints
         force: Overwrite existing checkpoint if it exists
     """
@@ -145,7 +145,7 @@ def install_model(model_name: str, checkpoint_dir: Path, force: bool = False) ->
 def install(
     models: list[str] = typer.Argument(
         ...,
-        help="Checkpoints to install: 'all', 'run14', 'run14_confhead', or a combination thereof",
+        help="Checkpoints to install: 'all' or 'run14'",
     ),
     checkpoint_dir: Optional[Path] = typer.Option(
         None,
@@ -161,7 +161,7 @@ def install(
     Examples:
         foundry install all
         foundry install run14
-        foundry install run14 run14_confhead --checkpoint-dir ./checkpoints
+        foundry install run14 --checkpoint-dir ./checkpoints
     """
     # Determine checkpoint directory
     checkpoint_dirs = _resolve_checkpoint_dirs(checkpoint_dir)

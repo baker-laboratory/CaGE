@@ -74,12 +74,11 @@ repository root deliberately does not recurse into `lib/`.
 
 ## Model weights
 
-Download the checkpoints from [Zenodo](https://doi.org/10.5281/zenodo.23460926)
+Download the checkpoint from [Zenodo](https://doi.org/10.5281/zenodo.23460926)
 using the CLI:
 
 ```bash
-foundry install run14_confhead      # the default: conditions + confidence head
-foundry install run14               # structure-only weights (ckpt_path=run14)
+foundry install run14               # the default: structure model with design conditions
 ```
 
 Downloaded weights are saved in `~/.foundry/checkpoints` by default. To use a
